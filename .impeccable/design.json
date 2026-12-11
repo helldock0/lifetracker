@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T16:10:12+00:00",
+  "generatedAt": "2026-12-11T19:58:23+00:00",
   "title": "Design System: Lifetracker",
   "extensions": {
     "colorMeta": {
@@ -182,6 +182,66 @@
           "#9DA6B3",
           "#C2CAD5",
           "#E9EFF8"
+        ]
+      },
+      "act-9-cerulean": {
+        "role": "tertiary",
+        "displayName": "Cerulean (activity ink 9)",
+        "canonical": "#0369A1",
+        "tonalRamp": [
+          "#000C19",
+          "#012841",
+          "#01466E",
+          "#04679E",
+          "#3B89C0",
+          "#69ACE0",
+          "#97D0FE",
+          "#E1F1FE"
+        ]
+      },
+      "act-10-umber": {
+        "role": "tertiary",
+        "displayName": "Umber (activity ink 10)",
+        "canonical": "#723F1D",
+        "tonalRamp": [
+          "#170600",
+          "#3E1900",
+          "#643310",
+          "#865332",
+          "#A77557",
+          "#C79A7F",
+          "#E7C0AA",
+          "#FFEADE"
+        ]
+      },
+      "act-11-khaki": {
+        "role": "tertiary",
+        "displayName": "Khaki (activity ink 11)",
+        "canonical": "#4B4F17",
+        "tonalRamp": [
+          "#0B0C00",
+          "#252800",
+          "#42460D",
+          "#616631",
+          "#828757",
+          "#A5A97F",
+          "#C9CDAA",
+          "#EEF1D7"
+        ]
+      },
+      "act-12-plum": {
+        "role": "tertiary",
+        "displayName": "Plum (activity ink 12)",
+        "canonical": "#86198F",
+        "tonalRamp": [
+          "#19001B",
+          "#400045",
+          "#6C0174",
+          "#932B9B",
+          "#B456BC",
+          "#D480DA",
+          "#F3ACF8",
+          "#FDE6FE"
         ]
       },
       "ink": {
@@ -488,7 +548,7 @@
       },
       {
         "name": "The Ink Order Rule",
-        "body": "An activity keeps one ink everywhere it appears, taken from its position in the list. Every ink in the series holds at least 4.5:1 as text on Newsprint and under white text; a new ink must pass both before it joins.",
+        "body": "An activity keeps one ink everywhere it appears, taken from its position in the list. Every ink in the series holds at least 4.5:1 as text on Newsprint and under white text, and inks 9 to 12 sit at least ΔE2000 16 from every other ink, the reds and Pad Maroon; a new ink must pass both before it joins.",
         "section": "colors"
       },
       {
@@ -509,12 +569,13 @@
     ],
     "dos": [
       "**Do** print chrome in Press Black (#16130F) and Calendar Red (#D42A1F) on Newsprint (#F3F1EB), and give every other hue to an activity.",
-      "**Do** assign activity inks by list position from the eight-ink series, and use that one ink wherever the activity appears: running-cell fill, now name, tab underline, bands, \"doing now\" line.",
+      "**Do** assign activity inks by list position from the twelve-ink series, and use that one ink wherever the activity appears: running-cell fill, now name, tab underline, bands, \"doing now\" line.",
       "**Do** separate content with printed rules: 2px Press Black to close a block, 1px Press Black between sections, 1px Hairline (#D3CEC3) between rows.",
       "**Do** draw every time band on one shared axis (24 hours for Today, the group's longest total for Week), and mark a running band with the torn right edge, not with colour alone.",
       "**Do** set every compared number in condensed heavy Archivo with tabular figures.",
       "**Do** keep tap targets at 44px or more and the whole app in one column capped at 480px.",
-      "**Do** skip the tear-off and the cell transitions when the person prefers reduced motion."
+      "**Do** skip the tear-off, the cell transitions and the friend sheet's sweep and print-in when the person prefers reduced motion.",
+      "**Do** draw a sorted amount (the friend sheet's cell field) on a grid whose sides are neither 24 nor 7, so it can't be read as a clock."
     ],
     "donts": [
       "**Don't** use rounded pastel tiles, ring charts or a grouped list of cards: the category default this world refuses.",

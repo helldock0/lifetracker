@@ -7,7 +7,7 @@ related_targets: []
 
 # Surface: Lifetracker app (index.html: join, today board, admin)
 
-Mode: Operate. Audience: 4–6 friends on phones, home-screen web app. Job: switch activity in one tap; see who is doing what now; compare today's and this week's time, ranked. Admin edits activities and people behind an admin code. Constraints: one running activity per person; nothing deleted, only hidden; light, glanceable while walking.
+Mode: Operate. Audience: 4–6 friends on phones, home-screen web app. Job: switch activity in one tap; see who is doing what now; compare today's and this week's time, ranked; tap a friend to open their sheet and see their time by activity (cell field + legend, sweep animation after a user-supplied reference). Admin edits activities and people behind an admin code. Constraints: one running activity per person; nothing deleted, only hidden; light, glanceable while walking.
 
 Memorable moment: the day's sheet tears away when a new day starts.
 

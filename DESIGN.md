@@ -14,6 +14,10 @@ colors:
   act-6-ochre: "#86600A"
   act-7-teal: "#0B6E6E"
   act-8-slate: "#5B6472"
+  act-9-cerulean: "#0369A1"
+  act-10-umber: "#723F1D"
+  act-11-khaki: "#4B4F17"
+  act-12-plum: "#86198F"
   ink: "#16130F"
   sheet: "#F3F1EB"
   well: "#E9E5DB"
@@ -225,6 +229,18 @@ components:
     textColor: "{colors.white}"
     typography: "{typography.control}"
     padding: "8px 18px"
+  sheet-total:
+    textColor: "{colors.ink}"
+    typography: "{typography.timer}"
+  cell-field:
+    backgroundColor: "{colors.well}" # empty cells; filled cells take their activity's ink
+    rounded: "{rounded.square}"
+    gap: "2px"
+  sheet-legend-row:
+    textColor: "{colors.ink}"
+    typography: "{typography.tab}"
+    rounded: "{rounded.square}"
+    height: "50px"
 ---
 
 # Design System: Lifetracker
@@ -250,7 +266,7 @@ The world refuses the category default for habit and time trackers: rounded past
 
 ## Colors
 
-Two inks on newsprint, a maroon pad behind it, and a quarantined series of eight activity inks.
+Two inks on newsprint, a maroon pad behind it, and a quarantined series of twelve activity inks.
 
 ### Primary
 - **Calendar Red** (#D42A1F): the calendar's second ink. The day numeral, rank numerals, the emphasised word in page titles, the red "now" line on time strips, the focus ring, text selection, the input caret, the underline under text links, the strike-through on hidden admin rows, the checkbox accent and the status banner fill.
@@ -261,8 +277,8 @@ Two inks on newsprint, a maroon pad behind it, and a quarantined series of eight
 - **Pad Blush** (#F3D9C8): text and line icons printed on the maroon pad strip.
 
 ### Tertiary
-The activity inks, in assignment order. Activity *n* in the admin list (hidden ones included, so an ink never moves) takes ink *n*, wrapping after eight.
-- **Ultramarine** (#2B4BD8), **Rust** (#C2410C), **Forest** (#12733A), **Magenta** (#C2187A), **Violet** (#6A4BC9), **Ochre** (#86600A), **Teal** (#0B6E6E), **Slate** (#5B6472): the running cell's fill, the current-activity name, the rank-by tab underline, the bands on time strips and week bars, and the "doing now" line under each friend's name.
+The activity inks, in assignment order. Activity *n* in the admin list (hidden ones included, so an ink never moves) takes ink *n*, wrapping after twelve.
+- **Ultramarine** (#2B4BD8), **Rust** (#C2410C), **Forest** (#12733A), **Magenta** (#C2187A), **Violet** (#6A4BC9), **Ochre** (#86600A), **Teal** (#0B6E6E), **Slate** (#5B6472), **Cerulean** (#0369A1), **Umber** (#723F1D), **Khaki** (#4B4F17), **Plum** (#86198F): the running cell's fill, the current-activity name, the rank-by tab underline, the bands on time strips and week bars, and the "doing now" line under each friend's name.
 
 ### Neutral
 - **Press Black** (#16130F): all body text, every structural rule, outlined control strokes, and the solid fill of the primary button and the selected range option.
@@ -277,7 +293,7 @@ The activity inks, in assignment order. Activity *n* in the admin list (hidden o
 
 **The Small Red Rule.** Calendar Red holds 4.48:1 on Newsprint, so it sets type only at 22px heavy and above (day numeral, rank numerals, title emphasis) and otherwise marks non-text (now line, focus ring, underlines). Red text smaller than that uses Deep Calendar Red (5.88:1).
 
-**The Ink Order Rule.** An activity keeps one ink everywhere it appears, taken from its position in the list. Every ink in the series holds at least 4.5:1 as text on Newsprint and under white text; a new ink must pass both before it joins.
+**The Ink Order Rule.** An activity keeps one ink everywhere it appears, taken from its position in the list. Every ink in the series holds at least 4.5:1 as text on Newsprint and under white text, and inks 9 to 12 sit at least ΔE2000 16 from every other ink, the reds and Pad Maroon; a new ink must pass both before it joins.
 
 ## Typography
 
@@ -341,7 +357,7 @@ A running band on a time strip ends in a torn right edge, a 4px zigzag cut, so "
 ### Pad Strip (Navigation)
 The pad's printed header, outside the leaf.
 - **Style:** Pad Maroon, 56px tall plus the top safe area, 18px left inset; the group line ("Lifetracker · 4 in group") in the masthead style in Pad Blush.
-- **Actions:** one 44px icon link on the right, admin sliders on the board, a back chevron on admin. Icons are 22px line drawings.
+- **Actions:** on the board, one 44px admin-sliders link on the right. On admin and on a friend's sheet that link gives way to a back chevron on the left, before the group line. Icons are 22px line drawings.
 - **Status banner:** when a tap fails to save or the server can't be reached, a full-width Calendar Red strip with white 14px text appears between the pad strip and the leaf.
 
 ### Date Block (signature)
@@ -371,6 +387,15 @@ Each friend's day printed on one shared time scale.
 - **Today strip:** an 18px Strip Well track spanning midnight to midnight, with Hairline ticks every 6 hours. Each session is a band in its activity's ink placed at its real time; a running band ends in the torn edge. A 2px Calendar Red line marks now and stands 4px proud of the track above and below.
 - **Week bar:** the same track scaled to the longest weekly total in the group; the ranked activity's segment leads in full ink, every other activity follows at 28% opacity, so the bar and the number agree.
 - **Axis:** tick labels (12a, 6a, 12p, 6p, 12a) at 11px in Faded Ink, sharing the rows' column grid so they sit under the strip. Shown for Today only.
+- **Opens a sheet:** every row is a link to that friend's sheet; hover underlines the name in Calendar Red, press tints the row Strip Well.
+
+### Friend Sheet (signature)
+One friend's time, printed as an amount. Reached from a ranking row; the back chevron returns.
+- **Head:** the name in the Headline style, a "Now on …" line beneath in Faded Ink with the activity in its ink, then the total in the Timer style beside the shared Today/Week toggle, over "tracked today, of 24 hours" / "tracked this week, of 7 days". A 2px Press Black rule closes it.
+- **Caption:** 15px 700, at least 52px tall. By default it names the leader and their share; a tie on the minutes shown names everyone level ("Fun and Study, 37m each"). With an activity picked it reads "Study · 10h 37m, 50% of tracked time · 4 sessions, longest 5h".
+- **Cell field:** square Strip Well cells, 2px apart, filled column after column with activity blocks sorted largest first. Today is 32×3 (a cell is 15 minutes), Week is 28×6 (a cell is an hour). Neither side is 24 or 7, so the field reads as an amount and never as a clock. Each activity rounds on its own, so equal times get equal cells and every listed activity gets at least one. A "1 square = 15 min" key sits beneath in 11px Faded Ink.
+- **Legend:** two columns of rows, 50px tall: a 12px ink square, emoji and name, then the duration right-aligned (17px 800, width 78%, tabular). Entries under a minute are left out. Picking a row underlines it 3px in its ink and turns its name that ink. Other rows turn Faded Ink and their squares fade to 30%; in the field, the other activities' cells fade to 16% while empty cells stay.
+- **Motion:** on opening, or on a range change, the Calendar Red now-line sweeps across the filled columns at 34ms a column. Each column prints in behind it (opacity and scale, 0.28s ease-out). The line rests at the fill's edge and lifts away over 0.28s, while the total counts up on an ease-out that lands with the last column. Refreshes redraw without motion, and reduced motion skips the sweep and the print-in.
 
 ### Buttons
 - **Primary:** full width, 54px, Press Black fill with Newsprint text in the Button style; 18px above it. Disabled drops to 50% opacity.
@@ -388,12 +413,13 @@ Each friend's day printed on one shared time scale.
 
 ### Do:
 - **Do** print chrome in Press Black (#16130F) and Calendar Red (#D42A1F) on Newsprint (#F3F1EB), and give every other hue to an activity.
-- **Do** assign activity inks by list position from the eight-ink series, and use that one ink wherever the activity appears: running-cell fill, now name, tab underline, bands, "doing now" line.
+- **Do** assign activity inks by list position from the twelve-ink series, and use that one ink wherever the activity appears: running-cell fill, now name, tab underline, bands, "doing now" line.
 - **Do** separate content with printed rules: 2px Press Black to close a block, 1px Press Black between sections, 1px Hairline (#D3CEC3) between rows.
 - **Do** draw every time band on one shared axis (24 hours for Today, the group's longest total for Week), and mark a running band with the torn right edge, not with colour alone.
 - **Do** set every compared number in condensed heavy Archivo with tabular figures.
 - **Do** keep tap targets at 44px or more and the whole app in one column capped at 480px.
-- **Do** skip the tear-off and the cell transitions when the person prefers reduced motion.
+- **Do** skip the tear-off, the cell transitions and the friend sheet's sweep and print-in when the person prefers reduced motion.
+- **Do** draw a sorted amount (the friend sheet's cell field) on a grid whose sides are neither 24 nor 7, so it can't be read as a clock.
 
 ### Don't:
 - **Don't** use rounded pastel tiles, ring charts or a grouped list of cards: the category default this world refuses.

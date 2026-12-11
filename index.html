@@ -78,7 +78,11 @@ h2{font-size:22px;font-weight:900;font-stretch:75%;text-transform:uppercase;lett
 
 .rows{list-style:none;border-bottom:1px solid var(--ink)}
 .row{display:grid;grid-template-columns:20px minmax(0,104px) 1fr 62px;align-items:center;gap:8px;min-height:54px;border-top:1px solid var(--hair)}
-.row:first-child{border-top:1px solid var(--ink)}
+.rows li:first-child .row{border-top:1px solid var(--ink)}
+/* each row opens that friend's sheet */
+a.row{color:inherit;text-decoration:none}
+a.row:active{background:var(--well)}
+@media (hover:hover){a.row:hover .who b{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}}
 .rk{font-weight:900;font-stretch:65%;font-size:22px;color:var(--red);font-variant-numeric:tabular-nums}
 .who b{display:block;font-weight:800;font-size:18px;font-stretch:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who small{display:block;font-size:14px;font-weight:700;font-stretch:78%;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -129,7 +133,35 @@ label{display:block;font-size:13px;font-weight:700;text-transform:uppercase;lett
 .arow.add .save:disabled{background:none;color:var(--muted);border-color:var(--hair)}
 .note{margin-top:22px;font-size:14px;color:var(--muted)}
 
-@media (prefers-reduced-motion:reduce){.tear{display:none}.grid button{transition:none}}
+/* one friend's sheet: their time printed as a field of cells, sorted by activity */
+.pnow{margin-top:8px;font-size:16px;font-weight:700;color:var(--muted)}
+.ptop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:26px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+/* the total is a duration, so it wears the board timer's type */
+.ptotal{font-size:46px;line-height:1;font-weight:800;font-stretch:68%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptotal small{font-size:22px;font-weight:700;color:var(--muted);margin:0 3px 0 1px}
+.pof{margin-top:8px;font-size:14px;color:var(--muted)}
+.pline{min-height:52px;padding:12px 0;font-size:15px;font-weight:700;line-height:1.35}
+.matrix{position:relative;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);grid-template-columns:repeat(var(--cols),1fr);gap:2px}
+.matrix i{aspect-ratio:1;background:var(--well);transition:opacity .2s}
+.matrix i[data-a]{background:var(--c)}
+.matrix i.dim{opacity:.16}
+.matrix.anim i[data-a]{animation:print .28s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--col) * 34ms)}
+@keyframes print{from{opacity:0;transform:scale(.3)}}
+/* the red rule leads; it rests at the fill's edge while the last column prints, then lifts */
+.sweep{position:absolute;top:-6px;bottom:-6px;left:0;width:2px;background:var(--red);animation:sweep var(--dur) linear forwards,lift .28s var(--dur) forwards}
+@keyframes sweep{from{left:0}to{left:var(--fill)}}
+@keyframes lift{to{opacity:0}}
+.maxis{display:flex;justify-content:space-between;padding-top:6px;font-size:11px;color:var(--muted)}
+.legend{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-top:20px;border-top:1px solid var(--ink)}
+.legend button{display:flex;align-items:center;gap:8px;min-height:50px;border-bottom:1px solid var(--hair);text-align:left;font-size:15px;font-weight:700;transition:color .2s}
+.legend button i{flex:none;width:12px;height:12px;background:var(--c);transition:opacity .2s}
+.legend button b{margin-left:auto;font-weight:800;font-stretch:78%;font-size:17px;font-variant-numeric:tabular-nums}
+/* unpicked rows stay readable in faded ink; only their swatch fades */
+.legend.sel button[aria-pressed=false]{color:var(--muted)}
+.legend.sel button[aria-pressed=false] i{opacity:.3}
+.legend button[aria-pressed=true]{color:var(--c);box-shadow:inset 0 -3px var(--c)}
+
+@media (prefers-reduced-motion:reduce){.tear,.sweep{display:none}.grid button,.matrix i,.legend button{transition:none}.matrix.anim i[data-a]{animation:none}}
 </style>
 </head>
 <body>
@@ -141,7 +173,7 @@ label{display:block;font-size:13px;font-weight:700;text-transform:uppercase;lett
 <p id="banner" role="status" hidden></p>
 
 <main class="sheet">
-  <section id="loading" class="page"><h1>Opening<br>today's sheet…</h1></section>
+  <section id="loading" class="page"><h1>Opening <br>today's sheet…</h1></section>
 
   <section id="join" class="page" hidden>
     <form id="joinForm" novalidate>
@@ -185,6 +217,22 @@ label{display:block;font-size:13px;font-weight:700;text-transform:uppercase;lett
     <div class="foot"><span>On this phone: <b id="meName"></b></span><button type="button" id="switchMe">Switch name</button></div>
   </section>
 
+  <section id="person" class="page" hidden>
+    <h1 id="pName"></h1>
+    <p class="pnow" id="pNow"></p>
+    <div class="ptop">
+      <div><div class="ptotal" id="pTotal"></div><p class="pof" id="pOf"></p></div>
+      <div class="seg" role="group" aria-label="Time range">
+        <button type="button" data-range="today" aria-pressed="true">Today</button>
+        <button type="button" data-range="week" aria-pressed="false">Week</button>
+      </div>
+    </div>
+    <p class="pline" id="pLine" aria-live="polite"></p>
+    <div class="matrix" id="matrix" aria-hidden="true"></div>
+    <div class="maxis" id="mAxis" aria-hidden="true"></div>
+    <div class="legend" id="legend" role="group" aria-label="Time per activity"></div>
+  </section>
+
   <section id="admin" class="page adm" hidden>
     <h1>Admin</h1>
     <form id="admLogin" novalidate>
@@ -210,7 +258,7 @@ const API = 'https://fmjwctttukykctwdfjzi.supabase.co/rest/v1/rpc/';
 // public by design: the database only answers calls that carry the group or admin code
 const KEY = 'sb_publishable_7dxNeOouCivkrdCEj3cK7g_PCAGzjej';
 // one ink per activity, each ≥4.5:1 as text on the sheet and under white text
-const INKS = ['#2B4BD8', '#C2410C', '#12733A', '#C2187A', '#6A4BC9', '#86600A', '#0B6E6E', '#5B6472'];
+const INKS = ['#2B4BD8', '#C2410C', '#12733A', '#C2187A', '#6A4BC9', '#86600A', '#0B6E6E', '#5B6472', '#0369A1', '#723F1D', '#4B4F17', '#86198F'];
 const DAY = 864e5;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -240,6 +288,7 @@ function overlapMs(s, from, to) {
   return Math.max(0, end - start);
 }
 const fmt = ms => { const m = Math.floor(Math.max(0, ms) / 6e4), h = Math.floor(m / 60); return !h ? `${m}m` : m % 60 ? `${h}h ${m % 60}m` : `${h}h`; };
+const units = ms => fmt(ms).replace(/(\d+)([hm])/g, '$1<small>$2</small>');   // "1h 42m" with light units
 // session times are stamped by the database, so measure "now" on its clock, not the phone's
 const serverNow = () => Date.now() + (S.skew || 0);
 // self-check (console): a 10pm–1am session gives today 1h; durations never go negative
@@ -290,7 +339,7 @@ function renderNow() {
   $('nowName').textContent = a ? label(a) : 'Not tracking';
   $('nowName').style.color = a ? ink(a.id) : '';
   $('nowSince').textContent = a ? 'since ' + hhmm(run.started_at) : 'Tap what you’re doing below.';
-  $('nowTimer').innerHTML = a ? fmt(serverNow() - Date.parse(run.started_at)).replace(/(\d+)([hm])/g, '$1<small>$2</small>') : '';
+  $('nowTimer').innerHTML = a ? units(serverNow() - Date.parse(run.started_at)) : '';
   $('stop').hidden = !a;
 }
 
@@ -348,10 +397,10 @@ function renderRanks() {
   $('rows').innerHTML = rankRows(rows).map((r, i) => {
     const run = running(r.person.id), a = run && actById(run.activity_id);
     const doing = a ? `<span style="color:${ink(a.id)}">${esc(a.name)} · ${fmt(now - Date.parse(run.started_at))}</span>` : 'Not tracking';
-    return `<li class="row${r.person.id === S.me ? ' me' : ''}"><span class="rk">${r.rank ?? i + 1}</span>` +
+    return `<li><a class="row${r.person.id === S.me ? ' me' : ''}" href="#p/${r.person.id}"><span class="rk">${r.rank ?? i + 1}</span>` +
       `<span class="who"><b>${esc(r.person.name)}</b><small>${doing}</small></span>` +
       (today ? todayStrip(r.person.id, from, now) : weekBar(r, max)) +
-      `<span class="tot">${fmt(r.value)}<span class="vh"> of ${esc(rankAct?.name || '')}</span></span></li>`;
+      `<span class="tot">${fmt(r.value)}<span class="vh"> of ${esc(rankAct?.name || '')}</span></span></a></li>`;
   }).join('');
   $('axis').hidden = !today;
   const empty = rows.every(r => !r.total);
@@ -363,7 +412,6 @@ function renderRanks() {
 function renderBoard() {
   renderDate(); renderNow(); renderGrid(); renderRanks();
   $('meName').textContent = S.data.people.find(p => p.id === S.me)?.name || '';
-  $('mark').textContent = `Lifetracker · ${shownPeople().length} in group`;
   maybeTear();
 }
 
@@ -419,9 +467,10 @@ function signOut(msg) {
 
 // ---- screens ----
 function show(id) {
-  for (const s of ['loading', 'join', 'board', 'admin']) $(s).hidden = s !== id;
-  $('padLink').hidden = id === 'admin';
-  $('padBack').hidden = id !== 'admin';
+  for (const s of ['loading', 'join', 'board', 'person', 'admin']) $(s).hidden = s !== id;
+  const sub = id === 'admin' || id === 'person';
+  $('padLink').hidden = sub;
+  $('padBack').hidden = !sub;
 }
 
 async function route() {
@@ -433,9 +482,99 @@ async function route() {
   }
   const me = S.data.people.find(p => p.id === S.me && !p.hidden);
   if (!me) return showPick();
+  $('mark').textContent = `Lifetracker · ${shownPeople().length} in group`;
+  const pid = location.hash.match(/^#p\/(.+)$/)?.[1];
+  if (pid) return openPerson(pid);
+  S.pKey = null;                                      // reopening a sheet replays its animation
   show('board');
   renderBoard();
 }
+
+// ---- one friend's sheet ----
+function openPerson(id) {
+  const p = S.data.people.find(x => x.id === id);
+  if (!p) return (location.hash = '');
+  const key = id + S.range, fresh = key !== S.pKey;
+  if (fresh) { S.pSel = null; S.pKey = key; scrollTo(0, 0); }
+  show('person');
+  renderPerson(p, fresh && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+// The field is sorted by activity, not by time, so neither side may be 24 or 7: it must read as an
+// amount, never as a clock. Today: 96 quarter-hours as 32×3. Week: 168 hours as 28×6.
+const FIELD = { today: { cols: 32, rows: 3, cellMs: 9e5, unit: '15 min' }, week: { cols: 28, rows: 6, cellMs: 36e5, unit: '1 hour' } };
+
+// Cells per activity: each rounds on its own so equal times get equal cells, every listed activity
+// gets at least one, and the total never overflows the field.
+function cellCounts(msList, cellMs, cap) {
+  const n = msList.map(ms => Math.max(1, Math.round(ms / cellMs)));
+  for (let over = n.reduce((t, x) => t + x, 0) - cap; over > 0; over--) n[n.indexOf(Math.max(...n))]--;
+  return n;
+}
+console.assert(cellCounts([222e4, 222e4, 18e5], 9e5, 96).join() === '2,2,2' && cellCounts([18e5], 36e5, 168)[0] === 1 &&
+  cellCounts([216e6, 216e6], 36e5, 100).join() === '50,50', 'cellCounts');
+
+function renderPerson(p, animate) {
+  const today = S.range === 'today', now = serverNow(), from = (today ? dayStart() : weekStart()).getTime();
+  const mine = S.data.sessions.filter(s => s.person_id === p.id);
+  const stats = acts().map(a => {
+    const parts = mine.filter(s => s.activity_id === a.id).map(s => overlapMs(s, from, now)).filter(Boolean);
+    return { a, ms: parts.reduce((t, x) => t + x, 0), n: parts.length, longest: Math.max(0, ...parts) };
+  }).filter(x => x.ms >= 6e4).sort((x, y) => y.ms - x.ms);   // under a minute would read "0m"
+  const total = stats.reduce((t, x) => t + x.ms, 0);
+  S.pStats = { stats, total, today };
+
+  const run = running(p.id), a = run && actById(run.activity_id);
+  $('pName').textContent = p.name;
+  $('pNow').innerHTML = a ? `Now on <span style="color:${ink(a.id)}">${esc(label(a))} · ${fmt(now - Date.parse(run.started_at))}</span>` : 'Not tracking right now';
+  $('pOf').textContent = today ? 'tracked today, of 24 hours' : 'tracked this week, of 7 days';
+
+  const F = FIELD[S.range], cap = F.cols * F.rows, counts = cellCounts(stats.map(x => x.ms), F.cellMs, cap);
+  const cells = stats.flatMap((x, i) => Array(counts[i]).fill(x.a.id));
+  // one clock: the red rule crosses a column every 34ms and each column prints as the rule passes it
+  const cols = Math.ceil(cells.length / F.rows), sweep = cols * 34;
+  const m = $('matrix');
+  m.style.setProperty('--rows', F.rows);
+  m.style.setProperty('--cols', F.cols);
+  m.classList.toggle('anim', animate);
+  m.innerHTML = Array.from({ length: cap }, (_, k) => cells[k] ? `<i data-a="${cells[k]}" style="--c:${ink(cells[k])};--col:${Math.floor(k / F.rows)}"></i>` : '<i></i>').join('') +
+    (animate && cells.length ? `<span class="sweep" style="--fill:${cols / F.cols * 100}%;--dur:${sweep}ms"></span>` : '');
+  $('mAxis').textContent = `1 square = ${F.unit}`;
+  $('legend').innerHTML = stats.map(x => `<button type="button" data-sel="${x.a.id}" aria-pressed="false" style="--c:${ink(x.a.id)}"><i></i>${esc(label(x.a))}<b>${fmt(x.ms)}</b></button>`).join('');
+  countUp($('pTotal'), total, animate ? sweep + 280 : 0);
+  renderSel();
+}
+
+// the total counts up, easing out to land with the last printed column
+function countUp(el, ms, dur) {
+  if (!dur) return (el.innerHTML = units(ms));
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / dur); el.innerHTML = units(ms * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// a picked activity keeps its cells lit and gets its own line; the rest fade back
+function renderSel() {
+  const { stats, total, today } = S.pStats, sel = stats.find(x => x.a.id === S.pSel);
+  for (const c of $('matrix').querySelectorAll('i[data-a]')) c.classList.toggle('dim', !!sel && c.dataset.a !== sel.a.id);
+  for (const b of $('legend').children) b.setAttribute('aria-pressed', b.dataset.sel === sel?.a.id);
+  $('legend').classList.toggle('sel', !!sel);
+  const pct = x => Math.round(x.ms / total * 100), name = x => `<span style="color:${ink(x.a.id)}">${esc(label(x.a))}</span>`;
+  // a tie on the minutes shown names everyone level at the top, never a false winner
+  const lead = stats.filter(x => fmt(x.ms) === fmt(stats[0].ms)).map(name);
+  const leaders = !stats.length ? '' : lead.length > 1 ? `${lead.slice(0, -1).join(', ')} and ${lead.at(-1)}, ${fmt(stats[0].ms)} each` : `${lead[0]}: ${pct(stats[0])}% of tracked time`;
+  $('pLine').innerHTML = sel
+    ? `${name(sel)} · ${fmt(sel.ms)}, ${pct(sel)}% of tracked time · ${sel.n} ${sel.n === 1 ? 'session' : 'sessions'}, longest ${fmt(sel.longest)}`
+    : stats.length ? `Most time on ${leaders}. Tap an activity for more.`
+    : `Nothing logged ${today ? 'today' : 'this week'} yet.`;
+}
+
+$('legend').addEventListener('click', e => {
+  const b = e.target.closest('[data-sel]');
+  if (!b) return;
+  S.pSel = S.pSel === b.dataset.sel ? null : b.dataset.sel;
+  renderSel();
+});
 
 function showPick() {
   show('join');
@@ -466,7 +605,8 @@ $('names').addEventListener('click', e => {
 $('grid').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) switchTo(b.dataset.act); });
 $('stop').addEventListener('click', () => switchTo(null));
 $('chips').addEventListener('click', e => { const b = e.target.closest('[data-rank]'); if (b) { S.rankBy = b.dataset.rank; renderRanks(); } });
-document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (b) { S.range = b.dataset.range; renderRanks(); } });
+// the board and a friend's sheet share one Today/Week choice
+document.addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (b) { S.range = b.dataset.range; renderRanks(); if (!$('person').hidden) route(); } });
 $('switchMe').addEventListener('click', () => { localStorage.removeItem('lt_me'); S.me = null; showPick(); });
 
 // ---- admin ----
@@ -540,7 +680,10 @@ admin.addEventListener('submit', async e => {
 
 // ---- clock ----
 window.addEventListener('hashchange', route);
-setInterval(() => { if (S.data && !$('board').hidden) { renderDate(); renderNow(); renderRanks(); maybeTear(); } }, 20000);
+setInterval(() => {
+  if (S.data && !$('board').hidden) { renderDate(); renderNow(); renderRanks(); maybeTear(); }
+  if (S.data && !$('person').hidden) route();
+}, 20000);
 setInterval(() => document.visibilityState === 'visible' && refresh(), 30000);
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refresh());
 route();
