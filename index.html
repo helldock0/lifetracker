@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5A1016">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lifetracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<title>Lifetracker</title>
+<style>
+:root{--board:#5A1016;--sheet:#F3F1EB;--ink:#16130F;--red:#D42A1F;--red-text:#B3221A;--muted:#6B655C;--hair:#D3CEC3;--well:#E9E5DB;--pad-ink:#F3D9C8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--board);-webkit-text-size-adjust:100%;scrollbar-color:var(--board) var(--sheet)}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.35;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--red);color:#fff}
+input{caret-color:var(--red)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.pad{display:flex;align-items:center;justify-content:space-between;max-width:480px;margin:0 auto;padding:env(safe-area-inset-top) 10px 0 18px;height:calc(56px + env(safe-area-inset-top));color:var(--pad-ink)}
+.pad .mark{flex:1;font-weight:800;font-stretch:70%;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+.pad a{display:grid;place-items:center;width:44px;height:44px;color:var(--pad-ink)}
+.pad svg{width:22px;height:22px}
+#padBack{margin-left:-14px}
+#banner{max-width:480px;margin:0 auto;background:var(--red);color:#fff;font-size:14px;font-weight:600;padding:8px 18px}
+
+.sheet{position:relative;max-width:480px;margin:0 auto;min-height:calc(100dvh - 56px - env(safe-area-inset-top));background:var(--sheet);padding:0 18px calc(28px + env(safe-area-inset-bottom));box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}
+/* the tear-off perforation */
+.sheet::before,.tear::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;background:radial-gradient(circle at 7px 6px,var(--board) 3px,transparent 3.6px) 0 0/14px 12px repeat-x}
+
+.date{position:relative;display:flex;align-items:flex-end;gap:14px;padding:22px 0 12px;border-bottom:2px solid var(--ink)}
+.num{font-size:132px;line-height:.76;font-weight:900;font-stretch:62%;color:var(--red);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dmeta{padding-bottom:3px;display:grid;gap:3px}
+.dmeta span{font-size:13px;font-weight:700;color:var(--red-text);text-transform:uppercase;letter-spacing:.1em}
+.dmeta b{font-size:28px;font-weight:900;font-stretch:72%;text-transform:uppercase;line-height:1}
+.tear{position:absolute;inset:0 -18px -1px;display:flex;align-items:flex-end;gap:14px;padding:22px 18px 12px;background:var(--sheet);border-bottom:2px solid var(--ink);transform-origin:100% 0;animation:tear 1.1s cubic-bezier(.3,.1,.2,1) .35s forwards;box-shadow:0 10px 18px -8px rgba(0,0,0,.35)}
+@keyframes tear{to{transform:translate(-24px,-150%) rotate(-11deg);opacity:0}}
+
+.now{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;min-height:92px;padding:12px 0;border-bottom:1px solid var(--ink)}
+.now strong{display:block;font-size:34px;font-weight:900;font-stretch:78%;line-height:1.02;overflow-wrap:anywhere}
+.now small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.timer{font-size:46px;font-weight:800;font-stretch:68%;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.timer small{display:inline;font-size:22px;font-weight:700;color:var(--muted);margin:0 3px 0 1px}
+.stop{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--ink)}
+.stop svg{width:18px;height:18px}
+.stop:active{background:var(--ink);color:var(--sheet)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ink)}
+.grid button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:78px;padding:10px 10px 9px;text-align:left;font-weight:800;font-stretch:86%;font-size:17px;line-height:1.1;border-right:1px solid var(--ink);border-top:1px solid var(--ink);overflow-wrap:anywhere;transition:background-color .12s}
+.grid button:nth-child(3n){border-right:0}
+.grid button:nth-child(-n+3){border-top:0}
+.grid .emo{font-size:24px;line-height:1}
+.grid button[aria-pressed=true]{background:var(--act);color:#fff}
+.grid button:active{background:color-mix(in srgb,var(--act) 22%,var(--sheet))}
+@media (hover:hover){.grid button:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--act) 9%,var(--sheet))}}
+
+.rhead{display:flex;align-items:center;justify-content:space-between;padding:22px 0 10px}
+h2{font-size:22px;font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:.02em}
+.seg{display:flex;gap:2px;padding:2px;border:1.5px solid var(--ink)}
+.seg button{min-height:34px;padding:0 13px;font-size:14px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+/* rank-by tabs: underline only, so solid ink fill always means "running" */
+.chips{display:flex;gap:16px;overflow-x:auto;margin:0 -18px 8px;padding:0 18px;scrollbar-width:none}
+.chips button{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:0 1px;border-bottom:3px solid transparent;font-size:15px;font-weight:700;white-space:nowrap;color:var(--muted)}
+.chips b{font-weight:600;font-variant-numeric:tabular-nums}
+.chips button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--act)}
+
+.rows{list-style:none;border-bottom:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:20px minmax(0,104px) 1fr 62px;align-items:center;gap:8px;min-height:54px;border-top:1px solid var(--hair)}
+.row:first-child{border-top:1px solid var(--ink)}
+.rk{font-weight:900;font-stretch:65%;font-size:22px;color:var(--red);font-variant-numeric:tabular-nums}
+.who b{display:block;font-weight:800;font-size:18px;font-stretch:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{display:block;font-size:14px;font-weight:700;font-stretch:78%;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.me .who b{color:var(--red-text)}
+.strip{position:relative;height:18px;background:linear-gradient(90deg,var(--hair) 1px,transparent 1px) 0 0/25% 100% var(--well)}
+.strip.week{background:var(--well)}
+.strip::after{content:"";position:absolute;left:var(--now);top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.strip.week::after{content:none}
+.strip b{position:absolute;top:0;bottom:0;min-width:2px}
+.strip b.dim{opacity:.28}
+/* still running: torn right edge, so state reads by shape, not colour alone */
+.strip b.live{min-width:7px;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 25%,100% 50%,calc(100% - 4px) 75%,100% 100%,0 100%)}
+.tot{text-align:right;font-weight:800;font-size:18px;font-stretch:78%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.axis{display:grid;grid-template-columns:20px minmax(0,104px) 1fr 62px;gap:8px;padding-top:5px;font-size:11px;color:var(--muted)}
+.axis span:nth-child(3){display:flex;justify-content:space-between}
+.axis i{font-style:normal}
+.hint{padding:14px 0 4px;color:var(--muted);font-size:15px}
+.foot{display:flex;justify-content:space-between;gap:12px;padding-top:26px;font-size:14px;color:var(--muted)}
+.foot button,.foot a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red);min-height:44px}
+
+.page{padding-top:30px}
+h1{font-size:52px;line-height:.92;font-weight:900;font-stretch:66%;text-transform:uppercase;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--red)}
+.lead{margin:12px 0 26px;color:var(--muted);font-size:16px;max-width:34ch}
+label{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.field{width:100%;min-height:52px;background:transparent;border:0;border-bottom:2px solid var(--ink);border-radius:0;font-size:28px;font-weight:800;font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.field:focus{outline:0;border-bottom-color:var(--red)}
+.go{width:100%;min-height:54px;margin-top:18px;background:var(--ink);color:var(--sheet);font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.go:disabled{opacity:.5}
+.err{min-height:22px;margin-top:10px;color:var(--red-text);font-weight:600;font-size:15px}
+.names{list-style:none;border-top:2px solid var(--ink);margin-top:8px}
+.names button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;border-bottom:1px solid var(--hair);font-size:24px;font-weight:800;font-stretch:80%;text-align:left}
+.names svg{width:22px;height:22px;color:var(--red-text)}
+
+.adm h2{margin:30px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.arow{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;min-height:56px;border-bottom:1px solid var(--hair)}
+.arow.person{grid-template-columns:1fr auto auto}
+.arow.off .in{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}
+.in{width:100%;min-width:0;min-height:44px;background:transparent;border:0;border-bottom:1px solid var(--hair);border-radius:0;font-size:17px;font-weight:700}
+.in::placeholder{color:var(--muted);opacity:1}
+.in:focus{outline:0;border-bottom-color:var(--red)}
+.in.emo{width:44px;text-align:center;font-size:22px}
+.shown{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;min-height:44px;margin:0;text-transform:none;letter-spacing:0}
+.shown input{width:18px;height:18px;accent-color:var(--red)}
+.save{min-height:36px;padding:0 12px;border:1.5px solid var(--ink);font-size:14px;font-weight:700}
+.save:disabled{border-color:var(--hair);color:var(--muted);cursor:default}
+.arow.add .save{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.arow.add .save:disabled{background:none;color:var(--muted);border-color:var(--hair)}
+.note{margin-top:22px;font-size:14px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){.tear{display:none}.grid button{transition:none}}
+</style>
+</head>
+<body>
+<header class="pad">
+  <a href="#" id="padBack" aria-label="Back to today" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <span class="mark" id="mark">Lifetracker</span>
+  <a href="#admin" id="padLink" aria-label="Admin settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></a>
+</header>
+<p id="banner" role="status" hidden></p>
+
+<main class="sheet">
+  <section id="loading" class="page"><h1>Opening<br>today's sheet…</h1></section>
+
+  <section id="join" class="page" hidden>
+    <form id="joinForm" novalidate>
+      <h1>Join your <br><em>group</em></h1>
+      <p class="lead">Enter the code your group admin shared. You only do this once on this phone.</p>
+      <label for="codeIn">Group code</label>
+      <input id="codeIn" class="field" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+      <button class="go" id="joinBtn">Continue</button>
+      <p class="err" id="joinErr" role="alert"></p>
+    </form>
+    <div id="pick" hidden>
+      <h1>Who are <br><em>you?</em></h1>
+      <p class="lead">Pick your name. Your taps will count for this person.</p>
+      <ul class="names" id="names"></ul>
+      <p class="hint" id="noNames" hidden>No names yet. Ask your admin to add you, then come back.</p>
+    </div>
+  </section>
+
+  <section id="board" hidden>
+    <div class="date" id="dateBlock">
+      <span class="num" id="dNum"></span>
+      <div class="dmeta"><span id="dDay"></span><b id="dMonth"></b><span id="dWeek"></span></div>
+    </div>
+    <div class="now">
+      <div><strong id="nowName"></strong><small id="nowSince"></small></div>
+      <span class="timer" id="nowTimer"></span>
+      <button class="stop" id="stop" type="button" aria-label="Stop the current activity"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="currentColor"/></svg></button>
+    </div>
+    <div class="grid" id="grid" role="group" aria-label="Tap to switch activity"></div>
+    <div class="rhead">
+      <h2 id="rankTitle">Ranking</h2>
+      <div class="seg" role="group" aria-label="Time range">
+        <button type="button" data-range="today" aria-pressed="true">Today</button>
+        <button type="button" data-range="week" aria-pressed="false">Week</button>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Rank by activity"></div>
+    <ol class="rows" id="rows"></ol>
+    <div class="axis" id="axis" aria-hidden="true"><span></span><span></span><span><i>12a</i><i>6a</i><i>12p</i><i>6p</i><i>12a</i></span><span></span></div>
+    <p class="hint" id="emptyHint" hidden></p>
+    <div class="foot"><span>On this phone: <b id="meName"></b></span><button type="button" id="switchMe">Switch name</button></div>
+  </section>
+
+  <section id="admin" class="page adm" hidden>
+    <h1>Admin</h1>
+    <form id="admLogin" novalidate>
+      <p class="lead">Edit the activity list and the people in the group.</p>
+      <label for="admIn">Admin code</label>
+      <input id="admIn" class="field" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+      <button class="go">Open admin</button>
+      <p class="err" id="admErr" role="alert"></p>
+    </form>
+    <div id="admBody" hidden>
+      <h2>Activities</h2>
+      <div id="admActs"></div>
+      <h2>People</h2>
+      <div id="admPeople"></div>
+      <p class="note">Hiding keeps past time in the totals. Nothing is ever deleted.</p>
+    </div>
+    <div class="foot"><a href="#">Back to today</a><button type="button" id="admOut" hidden>Lock admin</button></div>
+  </section>
+</main>
+
+<script>
+const API = 'https://fmjwctttukykctwdfjzi.supabase.co/rest/v1/rpc/';
+// public by design: the database only answers calls that carry the group or admin code
+const KEY = 'sb_publishable_7dxNeOouCivkrdCEj3cK7g_PCAGzjej';
+// one ink per activity, each ≥4.5:1 as text on the sheet and under white text
+const INKS = ['#2B4BD8', '#C2410C', '#12733A', '#C2187A', '#6A4BC9', '#86600A', '#0B6E6E', '#5B6472'];
+const DAY = 864e5;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const S = { code: localStorage.getItem('lt_code'), me: localStorage.getItem('lt_me'), admin: localStorage.getItem('lt_admin'), data: null, range: 'today', rankBy: null };
+
+async function rpc(fn, args) {
+  const r = await fetch(API + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+  const text = await r.text();
+  const body = text ? JSON.parse(text) : null;
+  if (!r.ok) throw Object.assign(new Error(body?.message || 'Request failed'), { code: body?.code });
+  return body;
+}
+const wrongCode = e => e.code === '28000';
+
+// ---- time ----
+function dayStart(d = new Date()) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+function weekStart(d = new Date()) { const x = dayStart(d); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; }
+function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / DAY + 1) / 7);
+}
+// how much of session s falls inside [from, to]; a running session counts up to now
+function overlapMs(s, from, to) {
+  const start = Math.max(Date.parse(s.started_at), from);
+  const end = Math.min(s.ended_at ? Date.parse(s.ended_at) : serverNow(), to);
+  return Math.max(0, end - start);
+}
+const fmt = ms => { const m = Math.floor(Math.max(0, ms) / 6e4), h = Math.floor(m / 60); return !h ? `${m}m` : m % 60 ? `${h}h ${m % 60}m` : `${h}h`; };
+// session times are stamped by the database, so measure "now" on its clock, not the phone's
+const serverNow = () => Date.now() + (S.skew || 0);
+// self-check (console): a 10pm–1am session gives today 1h; durations never go negative
+console.assert(overlapMs({ started_at: '2026-01-01T22:00:00Z', ended_at: '2026-01-02T01:00:00Z' }, Date.parse('2026-01-02T00:00:00Z'), Date.parse('2026-01-02T12:00:00Z')) === 36e5, 'overlapMs');
+console.assert(fmt(72e5) === '2h' && fmt(54e5) === '1h 30m' && fmt(-5e3) === '0m', 'fmt');
+const hhmm = iso => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+// ---- data ----
+const acts = () => S.data.activities;
+const actById = id => acts().find(a => a.id === id);
+const ink = id => INKS[Math.max(0, acts().findIndex(a => a.id === id)) % INKS.length];
+const shownPeople = () => S.data.people.filter(p => !p.hidden);
+const running = pid => S.data.sessions.find(s => s.person_id === pid && !s.ended_at);
+const label = a => `${a.emoji} ${a.name}`.trim();
+
+async function load() {
+  S.data = await rpc('lt_state', { p_code: S.code, p_since: weekStart().toISOString() });
+  S.skew = Date.parse(S.data.now) - Date.now();
+}
+
+// Order the leaderboard. Each row: { person, value, total, byAct }
+//   value = ms spent on the activity picked in the tabs (S.rankBy) in the chosen range
+//   total = ms tracked on anything in the range; byAct = { activityId: ms }
+// Return the rows in display order. A row may carry `rank` (the number shown);
+// without it the row's position is shown (1, 2, 3...).
+// Most minutes first; equal minutes share a rank (1, 1, 3) and the busier friend is listed first;
+// 0m stays on the board without a number.
+function rankRows(rows) {
+  const min = r => Math.floor(r.value / 6e4);       // tie on what the board shows, not milliseconds
+  rows.sort((a, b) => min(b) - min(a) || b.total - a.total || a.person.name.localeCompare(b.person.name));
+  rows.forEach((r, i) => { r.rank = !min(r) ? '' : i && min(r) === min(rows[i - 1]) ? rows[i - 1].rank : i + 1; });
+  return rows;
+}
+console.assert(rankRows([['B', 6e4, 6e4], ['A', 6e4, 9e4], ['C', 0, 0], ['D', 12e4, 12e4]].map(([name, value, total]) => ({ person: { name }, value, total })))
+  .map(r => r.person.name + r.rank).join() === 'D1,A2,B2,C', 'rankRows');
+
+// ---- board ----
+function renderDate() {
+  const d = new Date();
+  $('dNum').textContent = d.getDate();
+  $('dDay').textContent = d.toLocaleDateString('en-IN', { weekday: 'long' });
+  $('dMonth').textContent = d.toLocaleDateString('en-IN', { month: 'long' });
+  $('dWeek').textContent = 'Week ' + isoWeek(d);
+}
+
+function renderNow() {
+  const run = running(S.me), a = run && actById(run.activity_id);
+  $('nowName').textContent = a ? label(a) : 'Not tracking';
+  $('nowName').style.color = a ? ink(a.id) : '';
+  $('nowSince').textContent = a ? 'since ' + hhmm(run.started_at) : 'Tap what you’re doing below.';
+  $('nowTimer').innerHTML = a ? fmt(serverNow() - Date.parse(run.started_at)).replace(/(\d+)([hm])/g, '$1<small>$2</small>') : '';
+  $('stop').hidden = !a;
+}
+
+function renderGrid() {
+  const cur = running(S.me)?.activity_id;
+  $('grid').innerHTML = acts().filter(a => !a.hidden).map(a =>
+    `<button type="button" data-act="${a.id}" aria-pressed="${a.id === cur}" style="--act:${ink(a.id)}"><span class="emo" aria-hidden="true">${esc(a.emoji)}</span>${esc(a.name)}</button>`).join('');
+}
+
+function todayStrip(pid, from, now) {
+  const bands = S.data.sessions.filter(s => s.person_id === pid).map(s => {
+    const ms = overlapMs(s, from, now);
+    if (!ms) return '';
+    const left = (Math.max(Date.parse(s.started_at), from) - from) / DAY * 100;
+    return `<b class="${s.ended_at ? '' : 'live'}" style="left:${left}%;width:${ms / DAY * 100}%;background:${ink(s.activity_id)}"></b>`;
+  }).join('');
+  return `<span class="strip" aria-hidden="true" style="--now:${(now - from) / DAY * 100}%">${bands}</span>`;
+}
+
+// the ranked activity leads in full ink, everything else follows faded, so bar and number agree
+function weekBar(r, max) {
+  let x = 0;
+  const order = [S.rankBy, ...acts().map(a => a.id).filter(id => id !== S.rankBy)];
+  const segs = order.map(id => {
+    const ms = r.byAct[id];
+    if (!ms) return '';
+    const w = ms / max * 100, html = `<b class="${id === S.rankBy ? '' : 'dim'}" style="left:${x}%;width:${w}%;background:${ink(id)}"></b>`;
+    x += w;
+    return html;
+  }).join('');
+  return `<span class="strip week" aria-hidden="true">${segs}</span>`;
+}
+
+function renderRanks() {
+  const today = S.range === 'today', now = serverNow(), from = (today ? dayStart() : weekStart()).getTime();
+  const visible = acts().filter(a => !a.hidden);
+  if (!actById(S.rankBy)) S.rankBy = visible[0]?.id;
+  const rows = shownPeople().map(p => {
+    const byAct = {};
+    let total = 0;
+    for (const s of S.data.sessions) {
+      if (s.person_id !== p.id) continue;
+      const ms = overlapMs(s, from, now);
+      byAct[s.activity_id] = (byAct[s.activity_id] || 0) + ms;
+      total += ms;
+    }
+    return { person: p, byAct, total, value: byAct[S.rankBy] || 0 };
+  });
+  const sum = id => rows.reduce((t, r) => t + (r.byAct[id] || 0), 0);
+  const rankAct = actById(S.rankBy);
+  $('rankTitle').textContent = rankAct ? `Most ${rankAct.name}` : 'Ranking';
+  $('chips').innerHTML = visible.map(a =>
+    `<button type="button" data-rank="${a.id}" aria-pressed="${a.id === S.rankBy}" style="--act:${ink(a.id)}">${esc(label(a))} <b>${fmt(sum(a.id))}</b></button>`).join('');
+  const max = Math.max(1, ...rows.map(r => r.total));
+  $('rows').innerHTML = rankRows(rows).map((r, i) => {
+    const run = running(r.person.id), a = run && actById(run.activity_id);
+    const doing = a ? `<span style="color:${ink(a.id)}">${esc(a.name)} · ${fmt(now - Date.parse(run.started_at))}</span>` : 'Not tracking';
+    return `<li class="row${r.person.id === S.me ? ' me' : ''}"><span class="rk">${r.rank ?? i + 1}</span>` +
+      `<span class="who"><b>${esc(r.person.name)}</b><small>${doing}</small></span>` +
+      (today ? todayStrip(r.person.id, from, now) : weekBar(r, max)) +
+      `<span class="tot">${fmt(r.value)}<span class="vh"> of ${esc(rankAct?.name || '')}</span></span></li>`;
+  }).join('');
+  $('axis').hidden = !today;
+  const empty = rows.every(r => !r.total);
+  $('emptyHint').hidden = !empty;
+  $('emptyHint').textContent = `Nothing logged ${today ? 'today' : 'this week'} yet. Tap an activity above to start the clock.`;
+  for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', b.dataset.range === S.range);
+}
+
+function renderBoard() {
+  renderDate(); renderNow(); renderGrid(); renderRanks();
+  $('meName').textContent = S.data.people.find(p => p.id === S.me)?.name || '';
+  $('mark').textContent = `Lifetracker · ${shownPeople().length} in group`;
+  maybeTear();
+}
+
+// the day's sheet tears off the pad the first time the app opens on a new day
+function maybeTear() {
+  const key = dayStart().toDateString(), last = localStorage.getItem('lt_day');
+  localStorage.setItem('lt_day', key);
+  if (!last || last === key || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const old = new Date(last), t = document.createElement('div');
+  t.className = 'tear';
+  t.setAttribute('aria-hidden', 'true');
+  t.innerHTML = `<span class="num">${old.getDate()}</span><div class="dmeta"><span>${old.toLocaleDateString('en-IN', { weekday: 'long' })}</span><b>${old.toLocaleDateString('en-IN', { month: 'long' })}</b><span>Week ${isoWeek(old)}</span></div>`;
+  t.addEventListener('animationend', () => t.remove());
+  $('dateBlock').append(t);
+}
+
+async function switchTo(actId) {
+  const before = S.data.sessions.map(s => ({ ...s }));
+  const now = new Date(serverNow()).toISOString(), run = running(S.me);
+  if (run) run.ended_at = now;                       // show the switch at once, the server follows
+  if (actId && run?.activity_id !== actId) S.data.sessions.push({ person_id: S.me, activity_id: actId, started_at: now, ended_at: null });
+  navigator.vibrate?.(12);
+  renderNow(); renderGrid(); renderRanks();
+  try { await rpc('lt_switch', { p_code: S.code, p_person: S.me, p_activity: actId }); S.unsaved = false; hideBanner(); }
+  catch (e) {
+    S.data.sessions = before; S.unsaved = true;      // undo: the tap never reached the server
+    renderNow(); renderGrid(); renderRanks();
+    return showBanner('That tap didn’t save. Check your connection and tap again.');
+  }
+  refresh();
+}
+
+// ---- refresh, errors ----
+function showBanner(msg) { $('banner').textContent = msg; $('banner').hidden = false; }
+function hideBanner() { $('banner').hidden = true; }
+
+async function refresh() {
+  if (!S.code || location.hash === '#admin') return;
+  try { await load(); if (!S.unsaved) hideBanner(); }
+  catch (e) {
+    if (wrongCode(e)) return signOut('Your group code has changed. Ask your admin for the new one.');
+    return S.unsaved || showBanner('Can’t reach the server. Showing the last update.');
+  }
+  route();
+}
+
+function signOut(msg) {
+  localStorage.removeItem('lt_code'); localStorage.removeItem('lt_me');
+  S.code = S.me = S.data = null;
+  route();
+  $('joinErr').textContent = msg || '';
+}
+
+// ---- screens ----
+function show(id) {
+  for (const s of ['loading', 'join', 'board', 'admin']) $(s).hidden = s !== id;
+  $('padLink').hidden = id === 'admin';
+  $('padBack').hidden = id !== 'admin';
+}
+
+async function route() {
+  if (location.hash === '#admin') return openAdmin();
+  if (!S.code) { show('join'); $('joinForm').hidden = false; $('pick').hidden = true; return; }
+  if (!S.data) {
+    show('loading');
+    try { await load(); } catch (e) { return wrongCode(e) ? signOut('That code didn’t work.') : showBanner('Can’t reach the server. Retrying every 30 seconds.'); }
+  }
+  const me = S.data.people.find(p => p.id === S.me && !p.hidden);
+  if (!me) return showPick();
+  show('board');
+  renderBoard();
+}
+
+function showPick() {
+  show('join');
+  $('joinForm').hidden = true; $('pick').hidden = false;
+  const ps = shownPeople();
+  $('names').innerHTML = ps.map(p => `<li><button type="button" data-me="${p.id}">${esc(p.name)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>`).join('');
+  $('noNames').hidden = ps.length > 0;
+}
+
+$('joinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('codeIn').value.trim().toUpperCase();
+  if (!code) return ($('joinErr').textContent = 'Type the group code first.');
+  $('joinBtn').disabled = true; $('joinErr').textContent = '';
+  S.code = code;
+  try { await load(); localStorage.setItem('lt_code', code); showPick(); }
+  catch (err) { S.code = null; $('joinErr').textContent = wrongCode(err) ? 'That code didn’t work. Check it with your group.' : 'Can’t reach the server. Try again in a moment.'; }
+  $('joinBtn').disabled = false;
+});
+
+$('names').addEventListener('click', e => {
+  const b = e.target.closest('[data-me]');
+  if (!b) return;
+  S.me = b.dataset.me; localStorage.setItem('lt_me', S.me);
+  route();
+});
+
+$('grid').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) switchTo(b.dataset.act); });
+$('stop').addEventListener('click', () => switchTo(null));
+$('chips').addEventListener('click', e => { const b = e.target.closest('[data-rank]'); if (b) { S.rankBy = b.dataset.rank; renderRanks(); } });
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (b) { S.range = b.dataset.range; renderRanks(); } });
+$('switchMe').addEventListener('click', () => { localStorage.removeItem('lt_me'); S.me = null; showPick(); });
+
+// ---- admin ----
+async function openAdmin() {
+  show('admin');
+  $('admLogin').hidden = !!S.admin; $('admBody').hidden = !S.admin; $('admOut').hidden = !S.admin;
+  if (S.admin) await loadAdmin();
+}
+
+async function loadAdmin() {
+  let d;
+  try { d = await rpc('lt_state', { p_code: S.admin, p_since: new Date().toISOString() }); }
+  catch (e) { return wrongCode(e) ? lockAdmin('That’s not the admin code.') : showBanner('Can’t reach the server. Try again in a moment.'); }
+  hideBanner();
+  if (!d.admin) return lockAdmin('That’s the group code. The admin code is a different one.');
+  const row = (kind, x) => `<form class="arow ${kind}${x?.hidden ? ' off' : ''}${x ? '' : ' add'}" data-kind="${kind}" data-id="${x?.id || ''}">` +
+    (kind === 'activity' ? `<input class="in emo" name="emo" value="${esc(x?.emoji || '')}" maxlength="8" aria-label="Emoji" placeholder="＋">` : '') +
+    `<input class="in" name="nm" value="${esc(x?.name || '')}" maxlength="40" required aria-label="${kind === 'activity' ? 'Activity name' : 'Person name'}" placeholder="${kind === 'activity' ? 'New activity' : 'New person'}">` +
+    (x ? `<label class="shown"><input type="checkbox" name="shown"${x.hidden ? '' : ' checked'}>Shown</label>` : '') +
+    `<button class="save" disabled>${x ? 'Save' : 'Add'}</button></form>`;
+  $('admActs').innerHTML = d.activities.map(a => row('activity', a)).join('') + row('activity');
+  $('admPeople').innerHTML = d.people.map(p => row('person', p)).join('') + row('person');
+}
+
+function lockAdmin(msg) {
+  localStorage.removeItem('lt_admin'); S.admin = null;
+  openAdmin();
+  $('admErr').textContent = msg || '';
+}
+
+$('admLogin').addEventListener('submit', e => {
+  e.preventDefault();
+  S.admin = $('admIn').value.trim().toUpperCase();
+  if (!S.admin) return ($('admErr').textContent = 'Type the admin code first.');
+  localStorage.setItem('lt_admin', S.admin); $('admErr').textContent = '';
+  openAdmin();
+});
+$('admOut').addEventListener('click', () => lockAdmin());
+
+const admin = $('admBody');
+const field = (f, n) => f.elements.namedItem(n);
+const forms = () => [...admin.querySelectorAll('form')];
+admin.addEventListener('input', e => {
+  const f = e.target.form, btn = f?.querySelector('.save');
+  if (!btn) return;
+  btn.disabled = !field(f, 'nm').value.trim();
+  btn.textContent = f.dataset.id ? 'Save' : 'Add';
+});
+// the Shown box saves itself; names and emoji save with the button or Enter
+admin.addEventListener('change', e => { if (e.target.name === 'shown') e.target.form.requestSubmit(); });
+admin.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector('.save'), hidden = field(f, 'shown') ? !field(f, 'shown').checked : false;
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    await rpc('lt_admin_save', { p_code: S.admin, p_kind: f.dataset.kind, p_id: f.dataset.id || null, p_name: field(f, 'nm').value.trim(), p_emoji: field(f, 'emo')?.value.trim() || '', p_hidden: hidden });
+  } catch (err) { btn.disabled = false; btn.textContent = 'Retry'; return showBanner('Couldn’t save. Check your connection and try again.'); }
+  S.data = null;                                      // the board reloads with the new lists
+  if (f.dataset.id) { btn.textContent = 'Saved'; f.classList.toggle('off', hidden); return; }
+  // a new row needs its id from the server: redraw, keeping any other row's unsaved edits
+  const keep = forms().filter(g => g !== f && !g.querySelector('.save').disabled).map(g => [g.dataset.kind + g.dataset.id, field(g, 'nm').value, field(g, 'emo')?.value]);
+  await loadAdmin();
+  for (const [key, nm, emo] of keep) {
+    const g = forms().find(g => g.dataset.kind + g.dataset.id === key);
+    if (!g) continue;
+    field(g, 'nm').value = nm;
+    if (emo != null) field(g, 'emo').value = emo;
+    g.querySelector('.save').disabled = false;
+  }
+});
+
+// ---- clock ----
+window.addEventListener('hashchange', route);
+setInterval(() => { if (S.data && !$('board').hidden) { renderDate(); renderNow(); renderRanks(); maybeTear(); } }, 20000);
+setInterval(() => document.visibilityState === 'visible' && refresh(), 30000);
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refresh());
+route();
+</script>
+</body>
+</html>

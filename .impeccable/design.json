@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T16:10:12+00:00",
+  "title": "Design System: Lifetracker",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Calendar Red",
+        "canonical": "#D42A1F",
+        "tonalRamp": [
+          "#1F0000",
+          "#4D0000",
+          "#810000",
+          "#B80302",
+          "#E23D30",
+          "#FF7463",
+          "#FEB3A8",
+          "#FEE9E6"
+        ]
+      },
+      "red-text": {
+        "role": "primary",
+        "displayName": "Deep Calendar Red",
+        "canonical": "#B3221A",
+        "tonalRamp": [
+          "#1F0000",
+          "#4D0101",
+          "#810001",
+          "#B12018",
+          "#D64F41",
+          "#F77B6B",
+          "#FEB3A8",
+          "#FFE9E5"
+        ]
+      },
+      "board": {
+        "role": "secondary",
+        "displayName": "Pad Maroon",
+        "canonical": "#5A1016",
+        "tonalRamp": [
+          "#1E0002",
+          "#4C020B",
+          "#6F2628",
+          "#8F4A49",
+          "#AE6E6C",
+          "#CC9592",
+          "#E8BDBB",
+          "#FEE9E7"
+        ]
+      },
+      "pad-ink": {
+        "role": "secondary",
+        "displayName": "Pad Blush",
+        "canonical": "#F3D9C8",
+        "tonalRamp": [
+          "#0D0B09",
+          "#292420",
+          "#4A4039",
+          "#6C5E55",
+          "#907E72",
+          "#B6A092",
+          "#DDC4B3",
+          "#FEEADD"
+        ]
+      },
+      "act-1-ultramarine": {
+        "role": "tertiary",
+        "displayName": "Ultramarine (activity ink 1)",
+        "canonical": "#2B4BD8",
+        "tonalRamp": [
+          "#020035",
+          "#090079",
+          "#1727AD",
+          "#2C4DDA",
+          "#4C75FB",
+          "#7DA0FF",
+          "#B2C8FF",
+          "#E8EEFE"
+        ]
+      },
+      "act-2-rust": {
+        "role": "tertiary",
+        "displayName": "Rust (activity ink 2)",
+        "canonical": "#C2410C",
+        "tonalRamp": [
+          "#1B0300",
+          "#461000",
+          "#742201",
+          "#A73503",
+          "#D45428",
+          "#F67E57",
+          "#FFB49D",
+          "#FFE9E2"
+        ]
+      },
+      "act-3-forest": {
+        "role": "tertiary",
+        "displayName": "Forest (activity ink 3)",
+        "canonical": "#12733A",
+        "tonalRamp": [
+          "#001003",
+          "#002E12",
+          "#005024",
+          "#14743B",
+          "#45965E",
+          "#72B884",
+          "#9FDAAD",
+          "#CDFDD8"
+        ]
+      },
+      "act-4-magenta": {
+        "role": "tertiary",
+        "displayName": "Magenta (activity ink 4)",
+        "canonical": "#C2187A",
+        "tonalRamp": [
+          "#1D000D",
+          "#48002A",
+          "#790049",
+          "#AE026B",
+          "#D83A8D",
+          "#FA6AB0",
+          "#FFADCF",
+          "#FEE8F0"
+        ]
+      },
+      "act-5-violet": {
+        "role": "tertiary",
+        "displayName": "Violet (activity ink 5)",
+        "canonical": "#6A4BC9",
+        "tonalRamp": [
+          "#0E002C",
+          "#2A0066",
+          "#462295",
+          "#6444C1",
+          "#8369E4",
+          "#A492FE",
+          "#C7C0FF",
+          "#EEECFE"
+        ]
+      },
+      "act-6-ochre": {
+        "role": "tertiary",
+        "displayName": "Ochre (activity ink 6)",
+        "canonical": "#86600A",
+        "tonalRamp": [
+          "#120900",
+          "#322201",
+          "#573D01",
+          "#7E5A03",
+          "#A17B35",
+          "#C29F62",
+          "#E3C490",
+          "#FFECCD"
+        ]
+      },
+      "act-7-teal": {
+        "role": "tertiary",
+        "displayName": "Teal (activity ink 7)",
+        "canonical": "#0B6E6E",
+        "tonalRamp": [
+          "#000E0E",
+          "#002C2C",
+          "#004C4C",
+          "#0E6F6F",
+          "#439190",
+          "#70B3B2",
+          "#9DD5D5",
+          "#CCF9F8"
+        ]
+      },
+      "act-8-slate": {
+        "role": "tertiary",
+        "displayName": "Slate (activity ink 8)",
+        "canonical": "#5B6472",
+        "tonalRamp": [
+          "#070B13",
+          "#1F252F",
+          "#3B424F",
+          "#596270",
+          "#7A8391",
+          "#9DA6B3",
+          "#C2CAD5",
+          "#E9EFF8"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Black",
+        "canonical": "#16130F",
+        "tonalRamp": [
+          "#0D0B07",
+          "#282420",
+          "#45413D",
+          "#64615D",
+          "#84827F",
+          "#A6A5A2",
+          "#CAC9C7",
+          "#EFEEEE"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Newsprint",
+        "canonical": "#F3F1EB",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#424240",
+          "#62615E",
+          "#83827E",
+          "#A6A5A0",
+          "#CBC9C4",
+          "#F0EEE8"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Strip Well",
+        "canonical": "#E9E5DB",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262523",
+          "#43423E",
+          "#63615C",
+          "#85827B",
+          "#A8A59D",
+          "#CDC9BF",
+          "#F2EEE4"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#D3CEC3",
+        "tonalRamp": [
+          "#0C0B0A",
+          "#262522",
+          "#44423D",
+          "#64615A",
+          "#86827A",
+          "#A9A59B",
+          "#CEC9BE",
+          "#F3EEE3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#6B655C",
+        "tonalRamp": [
+          "#0E0B06",
+          "#29241E",
+          "#464139",
+          "#666057",
+          "#878178",
+          "#AAA49C",
+          "#CDC8C1",
+          "#F2EEE8"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Day Numeral",
+        "purpose": "The red day-of-month numeral in the date block; one per leaf."
+      },
+      "headline": {
+        "displayName": "Page Title",
+        "purpose": "Uppercase titles on join, pick and admin pages; one word may take Calendar Red."
+      },
+      "timer": {
+        "displayName": "Timer",
+        "purpose": "The running timer in the now row; units drop to 22px 700 Faded Ink."
+      },
+      "now": {
+        "displayName": "Now",
+        "purpose": "The current activity's name, printed in that activity's ink."
+      },
+      "month": {
+        "displayName": "Month",
+        "purpose": "Uppercase month name in the date block."
+      },
+      "field": {
+        "displayName": "Code Field",
+        "purpose": "Typed group and admin codes, uppercase."
+      },
+      "title": {
+        "displayName": "Section Title",
+        "purpose": "Uppercase section heads: Most Study, Activities, People."
+      },
+      "rank": {
+        "displayName": "Rank Numeral",
+        "purpose": "Rank numbers in Calendar Red."
+      },
+      "row": {
+        "displayName": "Row",
+        "purpose": "Friend names and totals in the ranking; totals add tabular figures."
+      },
+      "cell": {
+        "displayName": "Cell",
+        "purpose": "Activity names in the grid."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Uppercase label of the full-width primary button."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lead paragraphs, capped at 34ch; hints and errors run at 15px."
+      },
+      "tab": {
+        "displayName": "Tab",
+        "purpose": "Rank-by tabs; their totals drop to 600."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Range toggle, Save/Add, footer links, status banner (600)."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Since lines, footer and notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase form labels and the weekday and week lines of the date block."
+      },
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "The uppercase group line on the pad strip."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 24px 60px -24px rgba(0,0,0,.55)",
+        "purpose": "The newsprint leaf resting on the maroon pad board."
+      },
+      {
+        "name": "tear-lift",
+        "value": "0 10px 18px -8px rgba(0,0,0,.35)",
+        "purpose": "Yesterday's leaf as it tears off over today's date block."
+      }
+    ],
+    "motion": [
+      {
+        "name": "tear-off",
+        "value": "tear 1.1s cubic-bezier(.3,.1,.2,1) .35s forwards; transform-origin:100% 0; to{transform:translate(-24px,-150%) rotate(-11deg);opacity:0}",
+        "purpose": "The day's leaf peels off the pad the first time the app opens on a new day; skipped under reduced motion."
+      },
+      {
+        "name": "cell-fill",
+        "value": "background-color .12s",
+        "purpose": "Activity cell tint and fill changes; off under reduced motion."
+      },
+      {
+        "name": "tap-haptic",
+        "value": "navigator.vibrate(12)",
+        "purpose": "A 12ms buzz on every activity switch where the phone supports it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sheet-max",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pad Strip and Leaf",
+      "kind": "nav",
+      "refersTo": "pad-strip",
+      "description": "The maroon pad header over the perforated newsprint leaf; every screen sits on this.",
+      "html": "<div class=\"ds-board\"><header class=\"ds-pad\"><span class=\"ds-pad-mark\">Lifetracker · 4 in group</span><a class=\"ds-pad-btn\" href=\"#\" aria-label=\"Admin settings\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/></svg></a></header><div class=\"ds-leaf\"></div></div>",
+      "css": ".ds-board{background:var(--board,#5A1016);padding-bottom:20px;font-family:Archivo,system-ui,sans-serif;}.ds-pad{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 10px 0 18px;color:var(--pad-ink,#F3D9C8)}.ds-pad-mark{font-weight:800;font-stretch:70%;letter-spacing:.16em;font-size:13px;text-transform:uppercase}.ds-pad-btn{display:grid;place-items:center;width:44px;height:44px;color:var(--pad-ink,#F3D9C8)}.ds-pad-btn svg{width:22px;height:22px}.ds-pad-btn:focus-visible{outline:3px solid var(--red,#D42A1F);outline-offset:2px;}.ds-leaf{position:relative;height:72px;background:var(--sheet,#F3F1EB);box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}.ds-leaf::before{content:\"\";position:absolute;left:0;right:0;top:-6px;height:12px;background:radial-gradient(circle at 7px 6px,var(--board,#5A1016) 3px,transparent 3.6px) 0 0/14px 12px repeat-x}"
+    },
+    {
+      "name": "Date Block",
+      "kind": "custom",
+      "refersTo": "date-numeral",
+      "description": "The calendar leaf's face: red day numeral, weekday, month and week, closed by a 2px rule.",
+      "html": "<div class=\"ds-dateleaf\"><div class=\"ds-date\"><span class=\"ds-num\">11</span><div class=\"ds-dmeta\"><span>Friday</span><b>December</b><span>Week 50</span></div></div></div>",
+      "css": ".ds-dateleaf{background:var(--sheet,#F3F1EB);padding:0 18px 12px;color:var(--ink,#16130F);font-family:Archivo,system-ui,sans-serif;}.ds-date{display:flex;align-items:flex-end;gap:14px;padding:22px 0 12px;border-bottom:2px solid var(--ink,#16130F)}.ds-num{font-size:132px;line-height:.76;font-weight:900;font-stretch:62%;color:var(--red,#D42A1F);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ds-dmeta{padding-bottom:3px;display:grid;gap:3px}.ds-dmeta span{font-size:13px;font-weight:700;color:var(--red-text,#B3221A);text-transform:uppercase;letter-spacing:.1em}.ds-dmeta b{font-size:28px;font-weight:900;font-stretch:72%;text-transform:uppercase;line-height:1}"
+    },
+    {
+      "name": "Now Row",
+      "kind": "custom",
+      "refersTo": "stop-button",
+      "description": "What you are on, in its ink, with the running timer and the square stop control.",
+      "html": "<div class=\"ds-nowleaf\"><div class=\"ds-now\"><div><strong style=\"color:#2B4BD8\">Study</strong><small>since 9:23 PM</small></div><span class=\"ds-timer\">1<small>h</small> 7<small>m</small></span><button class=\"ds-stop\" type=\"button\" aria-label=\"Stop the current activity\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" fill=\"currentColor\"/></svg></button></div></div>",
+      "css": ".ds-nowleaf{background:var(--sheet,#F3F1EB);padding:0 18px;color:var(--ink,#16130F);font-family:Archivo,system-ui,sans-serif;}.ds-now{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;min-height:92px;padding:12px 0;border-bottom:1px solid var(--ink,#16130F)}.ds-now strong{display:block;font-size:34px;font-weight:900;font-stretch:78%;line-height:1.02}.ds-now>div small{display:block;margin-top:4px;font-size:14px;color:var(--muted,#6B655C)}.ds-timer{font-size:46px;font-weight:800;font-stretch:68%;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}.ds-timer small{font-size:22px;font-weight:700;color:var(--muted,#6B655C);margin:0 3px 0 1px}.ds-stop{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--ink,#16130F);background:none;color:var(--ink,#16130F);cursor:pointer}.ds-stop svg{width:18px;height:18px}.ds-stop:active{background:var(--ink,#16130F);color:var(--sheet,#F3F1EB)}.ds-stop:focus-visible{outline:3px solid var(--red,#D42A1F);outline-offset:2px;}"
+    },
+    {
+      "name": "Activity Grid",
+      "kind": "button",
+      "refersTo": "activity-cell",
+      "description": "The primary action: a ruled 3-column grid; the running activity's cell fills with its ink.",
+      "html": "<div class=\"ds-gridleaf\"><div class=\"ds-grid\" role=\"group\" aria-label=\"Tap to switch activity\"><button type=\"button\" aria-pressed=\"true\" style=\"--act:#2B4BD8\"><span class=\"ds-emo\" aria-hidden=\"true\">📚</span>Study</button><button type=\"button\" aria-pressed=\"false\" style=\"--act:#C2410C\"><span class=\"ds-emo\" aria-hidden=\"true\">🏋️</span>Gym</button><button type=\"button\" aria-pressed=\"false\" style=\"--act:#12733A\"><span class=\"ds-emo\" aria-hidden=\"true\">🍳</span>Cooking</button></div></div>",
+      "css": ".ds-gridleaf{background:var(--sheet,#F3F1EB);padding:0 18px;color:var(--ink,#16130F);font-family:Archivo,system-ui,sans-serif;}.ds-grid{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ink,#16130F)}.ds-grid button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:78px;padding:10px 10px 9px;text-align:left;font:inherit;font-weight:800;font-stretch:86%;font-size:17px;line-height:1.1;color:inherit;background:none;border:0;border-right:1px solid var(--ink,#16130F);cursor:pointer;transition:background-color .12s}.ds-grid button:nth-child(3n){border-right:0}.ds-emo{font-size:24px;line-height:1}.ds-grid button[aria-pressed=true]{background:var(--act);color:#fff}.ds-grid button:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--act) 9%,var(--sheet,#F3F1EB))}.ds-grid button:active{background:color-mix(in srgb,var(--act) 22%,var(--sheet,#F3F1EB))}.ds-grid button:focus-visible{outline:3px solid var(--red,#D42A1F);outline-offset:2px;}@media (prefers-reduced-motion:reduce){.ds-grid button{transition:none}}"
+    },
+    {
+      "name": "Range Toggle",
+      "kind": "chip",
+      "refersTo": "range-toggle-option-selected",
+      "description": "Today / Week switch: options inside one 1.5px outline; the selected one fills Press Black.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Time range\"><button type=\"button\" aria-pressed=\"true\">Today</button><button type=\"button\" aria-pressed=\"false\">Week</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:2px;border:1.5px solid var(--ink,#16130F);background:var(--sheet,#F3F1EB);color:var(--ink,#16130F);font-family:Archivo,system-ui,sans-serif;}.ds-seg button{min-height:34px;padding:0 13px;font:inherit;font-size:14px;font-weight:700;color:inherit;background:none;border:0;cursor:pointer}.ds-seg button[aria-pressed=true]{background:var(--ink,#16130F);color:var(--sheet,#F3F1EB)}.ds-seg button:focus-visible{outline:3px solid var(--red,#D42A1F);outline-offset:2px;}"
+    },
+    {
+      "name": "Rank-by Tabs",
+      "kind": "chip",
+      "refersTo": "rank-tab-selected",
+      "description": "Pick the activity to rank by; the selected tab underlines in its ink and never fills.",
+      "html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"Rank by activity\"><button type=\"button\" aria-pressed=\"true\" style=\"--act:#2B4BD8\">📚 Study <b>7h 38m</b></button><button type=\"button\" aria-pressed=\"false\" style=\"--act:#C2410C\">🏋️ Gym <b>2h</b></button><button type=\"button\" aria-pressed=\"false\" style=\"--act:#12733A\">🍳 Cooking <b>40m</b></button></div>",
+      "css": ".ds-chips{display:flex;gap:16px;overflow-x:auto;padding:0 18px;background:var(--sheet,#F3F1EB);scrollbar-width:none;font-family:Archivo,system-ui,sans-serif;}.ds-chips button{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;padding:0 1px;font:inherit;font-size:15px;font-weight:700;white-space:nowrap;color:var(--muted,#6B655C);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}.ds-chips b{font-weight:600;font-variant-numeric:tabular-nums}.ds-chips button[aria-pressed=true]{color:var(--ink,#16130F);border-bottom-color:var(--act)}.ds-chips button:focus-visible{outline:3px solid var(--red,#D42A1F);outline-offset:2px;}"
+    },
+    {
+      "name": "Ranking Rows and Time Strip",
+      "kind": "custom",
+      "refersTo": "ranking-row",
+      "description": "Each friend's day as ink bands on one shared 24h axis, a red now line, and a torn edge on the running band. Sample names.",
+      "html": "<div class=\"ds-rankleaf\"><ol class=\"ds-rows\"><li class=\"ds-row ds-me\"><span class=\"ds-rk\">1</span><span class=\"ds-who\"><b>Friend A</b><small style=\"color:#2B4BD8\">Study · 1h 7m</small></span><span class=\"ds-strip\" style=\"--now:90%\"><i style=\"left:36%;width:10%;background:#2B4BD8\"></i><i style=\"left:50%;width:4%;background:#C2410C\"></i><i class=\"ds-live\" style=\"left:85.3%;width:4.7%;background:#2B4BD8\"></i></span><span class=\"ds-tot\">3h 32m</span></li><li class=\"ds-row\"><span class=\"ds-rk\">2</span><span class=\"ds-who\"><b>Friend B</b><small>Not tracking</small></span><span class=\"ds-strip\" style=\"--now:90%\"><i style=\"left:49%;width:4%;background:#C2410C\"></i><i style=\"left:65%;width:8%;background:#2B4BD8\"></i></span><span class=\"ds-tot\">1h 55m</span></li></ol><div class=\"ds-axis\" aria-hidden=\"true\"><span></span><span></span><span><i>12a</i><i>6a</i><i>12p</i><i>6p</i><i>12a</i></span><span></span></div></div>",
+      "css": ".ds-rankleaf{background:var(--sheet,#F3F1EB);padding:0 18px 12px;color:var(--ink,#16130F);font-family:Archivo,system-ui,sans-serif;}.ds-rows{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink,#16130F)}.ds-row,.ds-axis{display:grid;grid-template-columns:20px minmax(0,104px) 1fr 62px;align-items:center;gap:8px}.ds-row{min-height:54px;border-top:1px solid var(--hair,#D3CEC3)}.ds-row:first-child{border-top:1px solid var(--ink,#16130F)}.ds-rk{font-weight:900;font-stretch:65%;font-size:22px;color:var(--red,#D42A1F);font-variant-numeric:tabular-nums}.ds-who b{display:block;font-weight:800;font-size:18px;font-stretch:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-who small{display:block;font-size:14px;font-weight:700;font-stretch:78%;color:var(--muted,#6B655C);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-me .ds-who b{color:var(--red-text,#B3221A)}.ds-strip{position:relative;display:block;height:18px;background:linear-gradient(90deg,var(--hair,#D3CEC3) 1px,transparent 1px) 0 0/25% 100% var(--well,#E9E5DB)}.ds-strip::after{content:\"\";position:absolute;left:var(--now);top:-4px;bottom:-4px;width:2px;background:var(--red,#D42A1F)}.ds-strip i{position:absolute;top:0;bottom:0;min-width:2px}.ds-strip i.ds-live{min-width:7px;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 25%,100% 50%,calc(100% - 4px) 75%,100% 100%,0 100%)}.ds-tot{text-align:right;font-weight:800;font-size:18px;font-stretch:78%;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-axis{padding-top:5px;font-size:11px;color:var(--muted,#6B655C)}.ds-axis span:nth-child(3){display:flex;justify-content:space-between}.ds-axis i{font-style:normal}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-width Press Black button for the one forward action on join and admin pages.",
+      "html": "<button class=\"ds-go\" type=\"button\">Continue</button>",
+      "css": ".ds-go{width:100%;min-height:54px;background:var(--ink,#16130F);color:var(--sheet,#F3F1EB);border:0;border-radius:0;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}.ds-go:focus-visible{outline:3px solid var(--red,#D42A1F);outline-offset:2px;}.ds-go:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Save / Add on admin rows: 1.5px Press Black stroke; Hairline and Faded Ink while there is nothing to save.",
+      "html": "<span class=\"ds-saves\"><button class=\"ds-save\" type=\"button\">Save</button><button class=\"ds-save\" type=\"button\" disabled>Save</button></span>",
+      "css": ".ds-saves{display:inline-flex;gap:8px;padding:8px;background:var(--sheet,#F3F1EB)}.ds-save{min-height:36px;padding:0 12px;border:1.5px solid var(--ink,#16130F);border-radius:0;background:none;color:var(--ink,#16130F);font-family:Archivo,system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer}.ds-save:focus-visible{outline:3px solid var(--red,#D42A1F);outline-offset:2px;}.ds-save:disabled{border-color:var(--hair,#D3CEC3);color:var(--muted,#6B655C);cursor:default}"
+    },
+    {
+      "name": "Code Field",
+      "kind": "input",
+      "refersTo": "code-field",
+      "description": "Group or admin code: a tracked uppercase label over a bare 2px rule that turns red on focus.",
+      "html": "<div class=\"ds-fieldwrap\"><label class=\"ds-label\" for=\"ds-code\">Group code</label><input id=\"ds-code\" class=\"ds-field\" autocomplete=\"off\" spellcheck=\"false\" value=\"SAMPLE\"><p class=\"ds-err\">That code didn’t work. Check it with your group.</p></div>",
+      "css": ".ds-fieldwrap{background:var(--sheet,#F3F1EB);padding:18px;color:var(--ink,#16130F);font-family:Archivo,system-ui,sans-serif;}.ds-label{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}.ds-field{width:100%;min-height:52px;background:transparent;border:0;border-bottom:2px solid var(--ink,#16130F);border-radius:0;font:inherit;font-size:28px;font-weight:800;font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:inherit;caret-color:var(--red,#D42A1F)}.ds-field:focus{outline:0;border-bottom-color:var(--red,#D42A1F)}.ds-err{min-height:22px;margin:10px 0 0;color:var(--red-text,#B3221A);font-weight:600;font-size:15px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Daily Sheet",
+    "overview": "**Creative North Star: \"The Daily Sheet\"**\n\nThe system is the Tamil daily tear-off calendar that hangs on a kitchen wall: a maroon pad board holding one newsprint leaf per day, perforated along its top edge and printed in two inks. Today's leaf carries a huge red day numeral and, under it, the group's day: what you are on right now and for how long, a ruled grid of activities to tap, and a ranked list where every friend's day is printed as ink bands on one shared 24-hour axis. When a new day starts, yesterday's leaf tears off the pad and falls away.\n\nDensity is that of a printed form, not an app dashboard. One grotesque family (Archivo) is pulled to its narrowest, heaviest cuts for everything that is counted, and content is split by printed rules rather than boxes, with square corners throughout. Chrome is printed in black and calendar red only; every other hue on the leaf belongs to an activity, so colour always means \"time spent on that\". The leaf is a single phone-width column on the maroon board, readable in two seconds while walking.\n\nThe world refuses the category default for habit and time trackers: rounded pastel tiles, ring charts and a grouped list of cards. Time is drawn as bands you can compare, never tabulated as a spreadsheet of numbers.",
+    "keyCharacteristics": [
+      "A maroon pad board with one perforated newsprint leaf, centred and capped at 480px.",
+      "Two chrome inks (black and calendar red) plus a darker red for small type.",
+      "Eight activity inks, assigned by list position; colour appears only where an activity is.",
+      "Archivo at condensed heavy widths with tabular figures for every number people compare.",
+      "Printed rules instead of cards, square corners everywhere, perforation holes as the only curves.",
+      "One shared time axis for every band; a running band has a torn right edge.",
+      "A tear-off animation the first time the app opens on a new day."
+    ],
+    "rules": [
+      {
+        "name": "The Two-Ink Rule",
+        "body": "Chrome is printed in Press Black and Calendar Red only. Every other hue on the leaf is an activity's ink and means time spent on that activity; there is no blue link, green success or amber warning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Red Rule",
+        "body": "Calendar Red holds 4.48:1 on Newsprint, so it sets type only at 22px heavy and above (day numeral, rank numerals, title emphasis) and otherwise marks non-text (now line, focus ring, underlines). Red text smaller than that uses Deep Calendar Red (5.88:1).",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Order Rule",
+        "body": "An activity keeps one ink everywhere it appears, taken from its position in the list. Every ink in the series holds at least 4.5:1 as text on Newsprint and under white text; a new ink must pass both before it joins.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed Numeral Rule",
+        "body": "Every number people compare (date, timer, ranks, totals, tab counts, codes) is set in tabular figures, and the bigger it is, the narrower it is.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Caps Rule",
+        "body": "Uppercase is reserved for printed headings, form labels, the masthead, the date block and typed codes. Names, activity names and sentences stay exactly as typed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rules-Not-Boxes Rule",
+        "body": "Content is separated by printed rules, never by cards, tinted panels or shadows. Rule weight carries rank: 2px Press Black closes a block (under the date, under admin section heads, above the name list), 1px Press Black separates sections and grid cells, 1px Hairline separates rows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** print chrome in Press Black (#16130F) and Calendar Red (#D42A1F) on Newsprint (#F3F1EB), and give every other hue to an activity.",
+      "**Do** assign activity inks by list position from the eight-ink series, and use that one ink wherever the activity appears: running-cell fill, now name, tab underline, bands, \"doing now\" line.",
+      "**Do** separate content with printed rules: 2px Press Black to close a block, 1px Press Black between sections, 1px Hairline (#D3CEC3) between rows.",
+      "**Do** draw every time band on one shared axis (24 hours for Today, the group's longest total for Week), and mark a running band with the torn right edge, not with colour alone.",
+      "**Do** set every compared number in condensed heavy Archivo with tabular figures.",
+      "**Do** keep tap targets at 44px or more and the whole app in one column capped at 480px.",
+      "**Do** skip the tear-off and the cell transitions when the person prefers reduced motion."
+    ],
+    "donts": [
+      "**Don't** use rounded pastel tiles, ring charts or a grouped list of cards: the category default this world refuses.",
+      "**Don't** round a corner, box a group in a card or tinted panel, or add a shadow inside the leaf; the only shadows are the leaf on the pad and the leaf tearing away.",
+      "**Don't** fill a control solid with an activity ink unless that activity is running; rank-by tabs underline, they never fill.",
+      "**Don't** set Calendar Red text below 22px heavy; small red type uses Deep Calendar Red (#B3221A).",
+      "**Don't** add a hue to chrome: no blue links, green success or amber warning.",
+      "**Don't** show time as a table of numbers; totals sit beside the bands, never instead of them."
+    ]
+  }
+}
